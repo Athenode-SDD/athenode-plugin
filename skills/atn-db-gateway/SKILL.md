@@ -5,7 +5,7 @@ description: Use when any task needs to read the structure of, run SQL on, or do
 # Databases through the Gateway
 
 Work with PostgreSQL databases through the Gateway tools of the Athenode MCP server (`list_databases`, `db_schema`,
-`db_query` and the others below). The Gateway holds the database connections (host, login, TLS), runs every statement
+`db_query` and the others below). The Gateway holds the database connections (host, login, TLS), runs every call
 in a transaction of its own behind the approval rules of the connection and keeps an audit log. It also stores each
 database's documentation: a description and notes about its objects.
 
@@ -111,7 +111,9 @@ around them.
   `EXECUTE`, a data-modifying statement inside another one (a CTE with `INSERT` / `UPDATE` / `DELETE` / `MERGE`),
   `SELECT … INTO`, `EXPLAIN ANALYZE` of anything but a read, `COPY` to or from a file of the server, `DROP SCHEMA`, a
   `pg_` relation named without its schema, and functions that reach outside the database or act on other sessions
-  (`pg_terminate_backend`, `pg_read_file`, `set_config`, `dblink`, `lo_import` / `lo_export`, advisory locks, …).
+  (`pg_terminate_backend`, `pg_read_file`, `set_config`, `dblink`, `lo_import` / `lo_export`, advisory locks, …), and
+  a statement that a denylist entry of the Gateway or of the connection matches (typically `DROP`, `TRUNCATE`, a
+  `DELETE` or `UPDATE` without `WHERE`, grants and role management).
 - No tool shows the rules, and no answer says why a call needed approval. Do not probe for them.
 - The call blocks until a decision. `Rejected by user` is final for that statement: report it. `Approval timed out`
   means nobody decided: the statement did not run. Tell the user, and never repeat a write blindly.
