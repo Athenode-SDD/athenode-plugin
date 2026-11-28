@@ -1,6 +1,6 @@
 ---
 name: atn-server-init
-description: Use when a server connected to the SSH Gateway has to be documented from scratch (or re-documented) by inspecting it read-only, writing the connection description, documenting every service with its description and, if the user wants them, health checks.
+description: Use when a server connected to the Gateway has to be documented from scratch (or re-documented) by inspecting it read-only, writing the connection description, documenting every service with its description and, if the user wants them, health checks.
 claudecode:
   argument-hint: "[connection name]"
   allowed-tools: AskUserQuestion
@@ -21,7 +21,7 @@ qwencode:
 ---
 # Server init
 
-Document a server in the SSH Gateway (the gateway tools of the Athenode MCP server; `atn-ssh-gateway` holds the rules
+Document a server in the Gateway (the gateway tools of the Athenode MCP server; `atn-ssh-gateway` holds the rules
 for working with them): inspect it
 read-only, write the connection description, add every service with a description and, only if the user wants them,
 a health check. Nothing on the server is changed.

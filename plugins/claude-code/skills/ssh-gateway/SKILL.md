@@ -2,15 +2,15 @@
 name: ssh-gateway
 description: >-
   Use when any task needs to run commands on, read or transfer files from, or
-  document a remote server through the SSH Gateway tools of the Athenode MCP
+  document a remote server through the Gateway's SSH tools of the Athenode MCP
   server (exec, jobs, files, connection descriptions, services and health
   checks).
 metadata:
   internal: true
 ---
-# SSH Gateway
+# Servers through the Gateway
 
-Work with remote servers through the SSH Gateway tools of the Athenode MCP server (`list_connections`, `exec`,
+Work with remote servers over SSH through the Gateway tools of the Athenode MCP server (`list_connections`, `exec`,
 `get_connection` and the others below). The gateway holds the connections (host, user, keys), runs every action on the server and
 keeps an audit log. It also stores each server's documentation: a description and the services running on it,
 optionally with health checks.
