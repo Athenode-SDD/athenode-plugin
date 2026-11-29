@@ -42,6 +42,7 @@ optionally with health checks.
 | Server description | `set_connection_description` | Max 4000 characters; replaces the whole text. |
 | Services | `add_service`, `update_service`, `remove_service` | Name ≤ 100, description ≤ 1000 characters, optional `check`. |
 | Health history / run a check now | `service_health`, `run_service_check` | |
+| Copy a server into another project | `copy_connection` | `targetProject` (id or exact name), optional `name`. Copies its settings, credentials, host key, own approval rules, services with their checks and tags, not its history, jobs or status. The copy is always in the personal credential mode; the shared credentials come along only with manage on the source. Its jump host must exist under the same name in the target project. |
 
 ## Running commands
 
