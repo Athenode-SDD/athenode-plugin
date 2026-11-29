@@ -2,15 +2,15 @@
 name: ssh-gateway
 description: >-
   Use when any task needs to run commands on, read or transfer files from, or
-  document a remote server through the SSH Gateway tools of the Athenode MCP
+  document a remote server through the Gateway's SSH tools of the Athenode MCP
   server (exec, jobs, files, connection descriptions, services and health
   checks).
 metadata:
   internal: true
 ---
-# SSH Gateway
+# Servers through the Gateway
 
-Work with remote servers through the SSH Gateway tools of the Athenode MCP server (`list_connections`, `exec`,
+Work with remote servers over SSH through the Gateway tools of the Athenode MCP server (`list_connections`, `exec`,
 `get_connection` and the others below). The gateway holds the connections (host, user, keys), runs every action on the server and
 keeps an audit log. It also stores each server's documentation: a description and the services running on it,
 optionally with health checks.
@@ -48,6 +48,7 @@ optionally with health checks.
 | Server description | `set_connection_description` | Max 4000 characters; replaces the whole text. |
 | Services | `add_service`, `update_service`, `remove_service` | Name ≤ 100, description ≤ 1000 characters, optional `check`. |
 | Health history / run a check now | `service_health`, `run_service_check` | |
+| Copy a server into another project | `copy_connection` | `targetProject` (id or exact name), optional `name`. Copies its settings, credentials, host key, own approval rules, services with their checks and tags, not its history, jobs or status. The copy is always in the personal credential mode; the shared credentials come along only with manage on the source. Its jump host must exist under the same name in the target project. |
 
 ## Running commands
 
